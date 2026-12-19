@@ -68,6 +68,7 @@ h1{font-size:18px;font-weight:600;margin:0 0 2px}
 .row label{font-size:12px;color:var(--mut);width:100%;margin-bottom:-4px}
 .row input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex:1;min-width:0}
 .row select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex:1;min-width:0}
+.dsel{display:flex;gap:6px;flex:1 1 180px;min-width:0}
 .btn{background:var(--btn);color:var(--btnfg);border:0;border-radius:9px;padding:9px 16px;font-weight:500}
 .btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
@@ -261,7 +262,25 @@ function addChoice(i,box,close){
   b.onclick=()=>{box.textContent="";addForm(i,"term",box,close)};
   r.append(a,b);box.append(r);
 }
-function field(l,v){const r=h("div","row");r.append(h("label",null,l));const inp=document.createElement("input");inp.type="date";inp.value=v||"";r.append(inp);return[r,inp]}
+function mkDate(v){
+  const w=h("div","dsel"),d=document.createElement("select"),m=document.createElement("select"),y=document.createElement("select");
+  const opt=(s,val,t)=>{const o=document.createElement("option");o.value=val;o.textContent=t;s.append(o)};
+  opt(d,"","วัน");for(let i=1;i<=31;i++)opt(d,i,i);
+  opt(m,"","เดือน");MS.forEach((n,i)=>opt(m,i+1,n));
+  opt(y,"","ปี พ.ศ.");for(let i=now.getFullYear()-1;i<=2033;i++)opt(y,i,i+543);
+  w.append(d,m,y);
+  let cb=null;
+  [d,m,y].forEach(x=>x.onchange=()=>{if(cb)cb()});
+  Object.defineProperty(w,"value",{
+    get(){if(!d.value||!m.value||!y.value)return"";const dt=new Date(+y.value,+m.value-1,+d.value);return dt.getMonth()!==+m.value-1?"":iso(dt)},
+    set(val){if(!val){d.value="";m.value="";y.value="";return}const[a,b,c]=val.split("-").map(Number);
+      if(![...y.options].some(o=>o.value==a))opt(y,a,a+543);y.value=a;m.value=b;d.value=c}
+  });
+  Object.defineProperty(w,"oninput",{set(f){cb=f}});
+  w.value=v||"";
+  return w;
+}
+function field(l,v){const r=h("div","row");r.append(h("label",null,l));const inp=mkDate(v);r.append(inp);return[r,inp]}
 function cur(i){const r=data["p"+i]||{};return{breaks:(r.breaks||[]).map(x=>({...x})),busy:(r.busy||[]).map(x=>({...x}))}}
 function addForm(i,kind,box,close){
   box.append(h("h4",null,kind==="busy"?"วันที่ติดธุระ":"วันเปิด/ปิดเทอม"),h("p",null,NAMES[i]+(kind==="busy"?"":" · ใช้วันที่เดียวกันซ้ำทุกปีถึง 2032 จนกว่าจะแก้ไข")));
@@ -287,8 +306,8 @@ function editForm(i,box,close){
   const draw=()=>{list.textContent="";
     const mk=(arr,k,t,l1,l2,k1,k2)=>arr.forEach((x,idx)=>{
       const g=h("span","tag",(t==="close"&&x.term?"ปิดเทอม "+x.term:TXT[t]));g.style.color=COL[t];
-      const w=h("div","row");const a=document.createElement("input"),b=document.createElement("input"),del=h("button","x","×");
-      a.type=b.type="date";a.value=x[k1];b.value=x[k2];a.oninput=()=>x[k1]=a.value;b.oninput=()=>x[k2]=b.value;
+      const w=h("div","row");const a=mkDate(x[k1]),b=mkDate(x[k2]),del=h("button","x","×");
+      a.oninput=()=>x[k1]=a.value;b.oninput=()=>x[k2]=b.value;
       del.title="ลบ";del.onclick=()=>{arr.splice(idx,1);draw()};
       w.append(a,b,del);list.append(g,w)});
     mk(d.breaks,"breaks","close","","","close","open");
