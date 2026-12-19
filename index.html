@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wanwangwang</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#8a8a8e;--line:#e5e5e7;--card:#f7f7f8;--free:#e6f1ff;--green:#2e9e5b;--red:#e0483e;--orange:#f08a1c;--btn:#1c1c1e;--btnfg:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141415;--fg:#f2f2f3;--mut:#8f8f95;--line:#2c2c2f;--card:#1d1d1f;--free:#16314f;--btn:#f2f2f3;--btnfg:#141415;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141415;--fg:#f2f2f3;--mut:#8f8f95;--line:#2c2c2f;--card:#1d1d1f;--free:#16314f;--btn:#f2f2f3;--btnfg:#141415;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);height:100vh;overflow-y:auto;padding:20px 14px;position:sticky;top:0}
+aside h2{font-size:12px;font-weight:500;color:var(--mut);margin:0 4px 12px;letter-spacing:.04em}
+.p{display:block;width:100%;text-align:left;background:var(--card);border:1px solid transparent;border-radius:10px;padding:10px 12px;margin-bottom:8px;transition:border-color .15s}
+.p:hover{border-color:var(--fg)}
+.p b{font-weight:500;display:block}
+.p small{color:var(--mut);font-size:12px}
+main{padding:24px clamp(14px,3vw,36px);min-width:0}
+h1{font-size:18px;font-weight:600;margin:0 0 2px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0}
+.seg button{border:0;background:none;padding:5px 12px}
+.seg button.on{background:var(--btn);color:var(--btnfg)}
+.pr{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;padding:5px 0}
+.pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+.pp{text-align:right;color:var(--mut);font-size:12px}
+.prog{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.pw{position:relative;margin-bottom:8px}.pw .p{margin-bottom:0;padding-right:36px}
+.dots{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:18px;line-height:1;padding:4px 8px;border-radius:6px}
+.dots:hover{color:var(--fg)}
+.p.add{text-align:center;border:1px dashed var(--line);background:none;color:var(--mut)}
+.sub{color:var(--mut);margin:0 0 20px;font-size:13px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bar h3{margin:0 auto 0 0;font-size:16px;font-weight:500}
+.ib{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 12px}
+.ib:hover{border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dow{padding:6px 0;text-align:center;color:var(--mut);font-size:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:68px;padding:3px 2px 6px;display:flex;flex-direction:column;align-items:center;min-width:0}
+.cell.out{opacity:.3}.cell.past{opacity:.4}
+.cell.free{background:var(--free)}
+.lab{height:15px;font-size:9.5px;line-height:15px;max-width:100%;overflow:hidden;white-space:nowrap;display:flex;gap:3px;justify-content:center}
+.lab span,.lab button{font-weight:500}
+.lab button{border:0;background:none;padding:0;text-decoration:underline;font-size:9.5px}
+.dn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:5px;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 26px;color:var(--mut);font-size:12px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid;vertical-align:-1px;margin-right:5px}
+.sum{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--card)}
+.sum h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.best{font-size:17px;font-weight:600;margin:0}
+.line{color:var(--mut);font-size:13px;margin:2px 0 0}
+.alt{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.alt div{padding:3px 0}
+.note{color:var(--mut);font-size:12px;margin-top:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow-y:auto}
+.box h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.box p{margin:0 0 16px;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.row label{font-size:12px;color:var(--mut);width:100%;margin-bottom:-4px}
+.row input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex:1;min-width:0}
+.row select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex:1;min-width:0}
+.btn{background:var(--btn);color:var(--btnfg);border:0;border-radius:9px;padding:9px 16px;font-weight:500}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btns .btn{flex:1}
+.err{color:var(--red);font-size:12px;min-height:18px}
+.tag{font-size:12px;font-weight:500;margin-bottom:2px;display:block}
+.x{border:0;background:none;color:var(--mut);font-size:18px;padding:0 6px}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{height:auto;max-height:230px;position:static;border-right:0;border-bottom:1px solid var(--line)}.cell{min-height:58px}.dn{width:26px;height:26px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><h2>รายชื่อ · กดที่ชื่อตัวเองเพื่อกรอก</h2><div id="side"></div></aside>
+<main>
+<div class="top"><h1>wanwangwang</h1><div class="seg" id="seg"><button data-t="light">สว่าง</button><button data-t="dark">มืด</button></div></div>
+<p class="sub">ปฏิทินหาวันว่าง <span id="conn"></span></p>
+<div class="bar"><h3 id="mt"></h3><button class="ib" id="pv">‹</button><button class="ib" id="td">วันนี้</button><button class="ib" id="nx">›</button></div>
+<div class="grid" id="cal"></div>
+<div class="leg"><span><i style="border-color:var(--green)"></i>เปิดเทอม</span><span><i style="border-color:var(--red)"></i>ปิดเทอม</span><span><i style="border-color:var(--orange)"></i>ติดธุระ</span><span><i style="background:var(--free);border-color:var(--line)"></i>ว่างตรงกันทุกคน</span></div>
+<div class="sum" id="sum"></div>
+</main>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,getDocs,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ===== ใส่ค่า config จาก Firebase ตรงนี้ (Project settings > Your apps > Web app) ===== */
+const firebaseConfig={
+  apiKey:"AIzaSyCqCXocadE6IWTXYW8G5-RHBmDLRgrA0t8",
+  authDomain:"wanwangwang-94338.firebaseapp.com",
+  projectId:"wanwangwang-94338",
+  storageBucket:"wanwangwang-94338.firebasestorage.app",
+  messagingSenderId:"400408555580",
+  appId:"1:400408555580:web:8a4616873a382847d41339"
+};
+/* ================================================================================== */
+
+const NAMES=["Phop","Pluem","Num","Stamp","New","Phoom","Boomjackpot","Ryu","Film","Gong","Tae","Sunny","Oak","Tatungtung"];
+const MON=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const DW=["อา","จ","อ","พ","พฤ","ศ","ส"];
+const COL={open:"var(--green)",close:"var(--red)",busy:"var(--orange)"};
+const TXT={open:"เปิดเทอม",close:"ปิดเทอม",busy:"ติดธุระ"};
+let data={},db=null,D=null;
+let selY=new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear(),selT=2;
+const now=new Date(),pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const par=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const TODAY=iso(now);
+let view=new Date(now.getFullYear(),now.getMonth(),1);
+const fmt=s=>{const d=par(s);return DW[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]};
+const fmtR=(a,b)=>{const x=par(a),y=par(b);return a===b?fmt(a)+" "+(x.getFullYear()+543):(x.getMonth()===y.getMonth()?DW[x.getDay()]+" "+x.getDate()+" – "+DW[y.getDay()]+" "+y.getDate()+" "+MS[y.getMonth()]:fmt(a)+" – "+fmt(b))+" "+(y.getFullYear()+543)};
+function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+const sh=(s,k)=>{const[a,m,d]=s.split("-");return (+a+k)+"-"+m+"-"+d};
+const expand=a=>{const o=[];a.forEach(b=>{const y0=+b.close.slice(0,4);for(let Y=Math.min(y0,now.getFullYear());Y<=2032;Y++){const k=Y-y0;o.push({...b,close:sh(b.close,k),open:sh(b.open,k)})}});return o};
+function derive(){
+  const P=NAMES.map((n,i)=>{const r=data["p"+i]||{};const busySet=new Set();
+    (r.busy||[]).forEach(b=>{let d=par(b.from),e=par(b.to),k=0;while(d<=e&&k<400){busySet.add(iso(d));d=addD(d,1);k++}});
+    return{name:n,deleted:!!r.deleted,raw:r.breaks||[],breaks:expand(r.breaks||[]),busy:r.busy||[],busySet,has:!!((r.breaks||[]).length||(r.busy||[]).length)}});
+  const M={open:{},close:{},busy:{}};
+  const put=(t,k,n)=>{(M[t][k]=M[t][k]||[]).push(n)};
+  P.forEach(p=>{p.breaks.forEach(b=>{put("close",b.close,p.name);put("open",b.open,p.name)});p.busySet.forEach(k=>put("busy",k,p.name))});
+  const free=(p,d,t)=>{if(p.busySet.has(d))return false;const bs=t?p.breaks.filter(b=>!b.term||b.term===t):p.breaks;return bs.length?bs.some(b=>b.close<=d&&d<b.open):true};
+  D={P,M,free,any:P.some(p=>p.has)};
+}
+const allFree=d=>D.any&&D.P.every(p=>D.free(p,d));
+
+function render(){derive();side();cal();summary()}
+
+function side(){
+  const s=document.getElementById("side");s.textContent="";
+  D.P.forEach((p,i)=>{if(p.deleted)return;const b=h("button","p");b.append(h("b",null,p.name));
+    b.append(h("small",null,p.has?[p.raw.length?"ช่วงปิดเทอม "+p.raw.length:"",p.busy.length?"ติดธุระ "+p.busy.length:""].filter(Boolean).join(" · "):"ยังไม่ได้กรอก"));
+    b.onclick=()=>openPerson(i);const w=h("div","pw");w.append(b);const dt=h("button","dots","⋯");dt.title="ตัวเลือก";dt.setAttribute("aria-label","ตัวเลือก "+p.name);dt.onclick=()=>personMenu(i);w.append(dt);s.append(w)});
+  const ab=h("button","p add","+ เพิ่มชื่อ");ab.onclick=addMember;s.append(ab);
+}
+
+function cal(){
+  document.getElementById("mt").textContent=MON[view.getMonth()]+" "+(view.getFullYear()+543);
+  const g=document.getElementById("cal");g.textContent="";
+  DW.forEach(d=>g.append(h("div","dow",d)));
+  const start=addD(view,-view.getDay());
+  const last=new Date(view.getFullYear(),view.getMonth()+1,0);
+  const rows=Math.ceil((view.getDay()+last.getDate())/7);
+  for(let k=0;k<rows*7;k++){
+    const d=addD(start,k),key=iso(d);
+    const c=h("div","cell");
+    if(d.getMonth()!==view.getMonth())c.classList.add("out");else if(key<TODAY)c.classList.add("past");
+    const types=["open","close","busy"].filter(t=>D.M[t][key]);
+    const busyOnly=D.M.busy[key];
+    if(!busyOnly&&allFree(key))c.classList.add("free");
+    const lab=h("div","lab");
+    types.forEach(t=>{
+      if(t==="busy")return;
+      const ns=D.M[t][key];
+      if(ns.length>1){const b=h("button",null,"Many");b.style.color=COL[t];b.onclick=()=>showMany(key);lab.append(b)}
+      else{const s=h("span",null,ns[0]);s.style.color=COL[t];lab.append(s)}
+    });
+    const dn=h("div","dn",d.getDate());
+    if(types.length)dn.style.boxShadow=types.map((t,i)=>"0 0 0 "+(i*4+2)+"px "+COL[t]+(i<types.length-1?",0 0 0 "+(i*4+4)+"px var(--bg)":"")).join(",");
+    c.append(lab,dn);g.append(c);
+  }
+}
+
+function summary(){
+  const el=document.getElementById("sum");el.textContent="";
+  el.append(h("h3",null,"ความคืบหน้าการกรอกข้อมูล"));
+  const rows=D.P.filter(p=>!p.deleted).map(p=>{const ts=new Set();p.raw.forEach(b=>{if(b.term)ts.add(b.term);else{ts.add(1);ts.add(2)}});return{p,pct:Math.round(ts.size/2*100)}});
+  const avg=Math.round(rows.reduce((a,r)=>a+r.pct,0)/(rows.length||1));
+  el.append(h("p","best",avg+"%"));
+  el.append(h("p","line","ภาพรวมทั้งกลุ่ม · กรอกครบแล้ว "+rows.filter(r=>r.pct===100).length+" จาก "+rows.length+" คน"));
+  const list=h("div","prog");
+  rows.forEach(r=>{const w=h("div","pr");w.append(h("span","pn",r.p.name));const m=h("div","meter"),f=h("i");f.style.width=r.pct+"%";m.append(f);w.append(m,h("span","pp",r.pct+"%"));list.append(w)});
+  el.append(list);
+  el.append(h("p","note","คิดจากวันปิด/เปิดเทอมของปิดเทอม 1 และปิดเทอม 2 (ครบทั้งสองช่วง = 100%) ไม่นับวันที่ติดธุระ"));
+}
+function personMenu(i){
+  modal((box,close)=>{
+    box.append(h("h4",null,NAMES[i]),h("p",null,"ตัวเลือก"));
+    const d=h("button","btn o","ลบชื่อนี้");d.style.color="var(--red)";d.style.width="100%";
+    d.onclick=()=>{box.textContent="";confirmDel(i,box,close)};
+    const c=h("button","btn o","ปิด");c.style.width="100%";c.style.marginTop="8px";c.onclick=close;
+    const rn=h("button","btn o","แก้ไขชื่อ");rn.style.width="100%";rn.style.marginBottom="8px";rn.onclick=()=>{box.textContent="";renameForm(i,box,close)};
+    box.append(rn,d,c)});
+}
+function renameForm(i,box,close){
+  box.append(h("h4",null,"แก้ไขชื่อ"),h("p",null,NAMES[i]));
+  const r=h("div","row"),inp=document.createElement("input");inp.type="text";inp.maxLength=20;inp.value=NAMES[i];r.append(inp);
+  const er=h("div","err"),btns=h("div","btns"),c=h("button","btn o","ยกเลิก"),sv=h("button","btn","บันทึก");
+  c.onclick=close;
+  sv.onclick=async()=>{const n=inp.value.trim();if(!n){er.textContent="กรุณาใส่ชื่อ";return}
+    if(n===NAMES[i]){close();return}
+    const msg="มีผู้ใช้ชื่อนี้แล้ว ไม่สามารถใช้ชื่อนี้ได้";
+    if(NAMES.some((x,j)=>j!==i&&x&&!(data["p"+j]||{}).deleted&&x.toLowerCase()===n.toLowerCase())){er.textContent=msg;return}
+    try{if(db){const sn=await db.collection("people").get();if(sn.docs.some(x=>{const v=x.data();return x.id!=="p"+i&&v&&!v.deleted&&v.name&&v.name.toLowerCase()===n.toLowerCase()})){er.textContent=msg;return}}}catch(e){}
+    NAMES[i]=n;const v={...(data["p"+i]||{breaks:[],busy:[]}),name:n};data["p"+i]=v;render();
+    try{if(db)await db.doc("people/p"+i).set(v)}catch(e){}
+    close()};
+  btns.append(c,sv);box.append(r,er,btns);setTimeout(()=>inp.focus(),0);
+}
+function confirmDel(i,box,close){
+  box.append(h("h4",null,"ลบ "+NAMES[i]+" ?"),h("p",null,"ชื่อและข้อมูลทั้งหมดของคนนี้จะหายไปจากปฏิทิน และกู้คืนไม่ได้"));
+  const b=h("div","btns"),c=h("button","btn o","ยกเลิก"),x=h("button","btn","ลบ");x.style.background="var(--red)";x.style.color="#fff";
+  c.onclick=close;
+  x.onclick=async()=>{const v={name:NAMES[i],breaks:[],busy:[],deleted:true};data["p"+i]=v;render();try{if(db)await db.doc("people/p"+i).set(v)}catch(e){}close()};
+  b.append(c,x);box.append(b);
+}
+function addMember(){
+  modal((box,close)=>{
+    box.append(h("h4",null,"เพิ่มชื่อ"),h("p",null,"ชื่อที่เพิ่มจะเห็นโดยทุกคนในกลุ่ม"));
+    const r=h("div","row"),inp=document.createElement("input");inp.type="text";inp.maxLength=20;inp.placeholder="ชื่อ";r.append(inp);
+    const er=h("div","err"),btns=h("div","btns"),c=h("button","btn o","ยกเลิก"),sv=h("button","btn","เพิ่ม");
+    c.onclick=close;
+    sv.onclick=async()=>{const n=inp.value.trim();if(!n){er.textContent="กรุณาใส่ชื่อ";return}
+      if(NAMES.some((x,j)=>x&&!(data["p"+j]||{}).deleted&&x.toLowerCase()===n.toLowerCase())){er.textContent="มีผู้ใช้ชื่อนี้แล้ว ไม่สามารถเพิ่มชื่อได้";return}
+      try{if(db){const sn=await db.collection("people").get();if(sn.docs.some(x=>{const v=x.data();return v&&!v.deleted&&v.name&&v.name.toLowerCase()===n.toLowerCase()})){er.textContent="มีผู้ใช้ชื่อนี้แล้ว ไม่สามารถเพิ่มชื่อได้";return}}}catch(e){}
+      const k=NAMES.length;NAMES[k]=n;data["p"+k]={name:n,breaks:[],busy:[]};render();
+      try{if(db)db.doc("people/p"+k).set(data["p"+k])}catch(e){}
+      close()};
+    btns.append(c,sv);box.append(r,er,btns);setTimeout(()=>inp.focus(),0)});
+}
+
+/* ---------- modal ---------- */
+function modal(build){
+  const ov=h("div","ov"),box=h("div","box");ov.append(box);
+  const close=()=>{ov.remove();document.removeEventListener("keydown",esc)};
+  const esc=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",esc);
+  ov.addEventListener("mousedown",e=>{if(e.target===ov)close()});
+  document.body.append(ov);build(box,close);
+}
+function showMany(key){
+  modal((box,close)=>{box.append(h("h4",null,fmt(key)));box.append(h("p",null,"คนที่ลงข้อมูลวันนี้"));
+    ["open","close","busy"].forEach(t=>{const ns=D.M[t][key];if(!ns)return;const d=h("div",null,ns.map(n=>{const p=D.P.find(x=>x.name===n);const b=p&&p.breaks.find(x=>x[t]===key);return b&&b.term?n+" (ปิดเทอม "+b.term+")":n}).join(", "));const g=h("span","tag",TXT[t]);g.style.color=COL[t];box.append(g,d);d.style.marginBottom="10px"});
+    const b=h("button","btn o","ปิด");b.onclick=close;box.append(b)});
+}
+function openPerson(i){
+  modal((box,close)=>{
+    box.append(h("h4",null,NAMES[i]),h("p",null,"ต้องการทำอะไร?"));
+    const r=h("div","btns"),e=h("button","btn o","แก้ไขข้อมูล"),a=h("button","btn","เพิ่มข้อมูล");
+    e.onclick=()=>{box.textContent="";editForm(i,box,close)};
+    a.onclick=()=>{box.textContent="";addChoice(i,box,close)};
+    r.append(e,a);box.append(r)});
+}
+function addChoice(i,box,close){
+  box.append(h("h4",null,NAMES[i]),h("p",null,"จะเพิ่มข้อมูลอะไร?"));
+  const r=h("div","btns"),a=h("button","btn o","วันที่ติดธุระ"),b=h("button","btn o","วันเปิด/ปิดเทอม");
+  a.onclick=()=>{box.textContent="";addForm(i,"busy",box,close)};
+  b.onclick=()=>{box.textContent="";addForm(i,"term",box,close)};
+  r.append(a,b);box.append(r);
+}
+function field(l,v){const r=h("div","row");r.append(h("label",null,l));const inp=document.createElement("input");inp.type="date";inp.value=v||"";r.append(inp);return[r,inp]}
+function cur(i){const r=data["p"+i]||{};return{breaks:(r.breaks||[]).map(x=>({...x})),busy:(r.busy||[]).map(x=>({...x}))}}
+function addForm(i,kind,box,close){
+  box.append(h("h4",null,kind==="busy"?"วันที่ติดธุระ":"วันเปิด/ปิดเทอม"),h("p",null,NAMES[i]+(kind==="busy"?"":" · ใช้วันที่เดียวกันซ้ำทุกปีถึง 2032 จนกว่าจะแก้ไข")));
+  const[r1,f1]=field(kind==="busy"?"ตั้งแต่วันที่":"วันที่ปิดเทอม (วงสีแดง)");
+  const[r2,f2]=field(kind==="busy"?"ถึงวันที่ (ถ้าวันเดียว เลือกวันเดียวกัน)":"วันที่เปิดเทอม (วงสีเขียว)");
+  const er=h("div","err"),btns=h("div","btns"),c=h("button","btn o","ยกเลิก"),s=h("button","btn","บันทึก");
+  c.onclick=close;
+  s.onclick=()=>{
+    if(!f1.value||!f2.value){er.textContent="กรุณาเลือกวันที่ให้ครบ";return}
+    const d=cur(i);
+    if(kind==="busy"){if(f2.value<f1.value){er.textContent="วันสิ้นสุดต้องไม่ก่อนวันเริ่ม";return}d.busy=d.busy.filter(b=>b.to<f1.value||b.from>f2.value);d.busy.push({from:f1.value,to:f2.value})}
+    else{if(f2.value<=f1.value){er.textContent="วันเปิดเทอมต้องหลังวันปิดเทอม";return}d.breaks=d.breaks.filter(b=>b.term!==+sel.value);d.breaks.push({close:f1.value,open:f2.value,term:+sel.value})}
+    save(i,d);close()};
+  btns.append(c,s);let sel={value:"1"},selRow=null;
+  if(kind!=="busy"){selRow=h("div","row");selRow.append(h("label",null,"เลือกช่วงปิดเทอม"));sel=document.createElement("select");[["1","ปิดเทอม 1 (ต่อด้วยเปิดเทอม 2)"],["2","ปิดเทอม 2 (ต่อด้วยเปิดเทอม 1)"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;sel.append(o)});selRow.append(sel)}
+  box.append(...(selRow?[selRow]:[]),r1,r2,er,btns);
+}
+function editForm(i,box,close){
+  const d=cur(i);
+  box.append(h("h4",null,"แก้ไขข้อมูล"),h("p",null,NAMES[i]));
+  if(!d.breaks.length&&!d.busy.length){box.append(h("p",null,"ยังไม่มีข้อมูลให้แก้ไข กดเพิ่มข้อมูลได้เลย"));const b=h("button","btn o","ปิด");b.onclick=close;box.append(b);return}
+  const list=h("div");box.append(list);
+  const draw=()=>{list.textContent="";
+    const mk=(arr,k,t,l1,l2,k1,k2)=>arr.forEach((x,idx)=>{
+      const g=h("span","tag",(t==="close"&&x.term?"ปิดเทอม "+x.term:TXT[t]));g.style.color=COL[t];
+      const w=h("div","row");const a=document.createElement("input"),b=document.createElement("input"),del=h("button","x","×");
+      a.type=b.type="date";a.value=x[k1];b.value=x[k2];a.oninput=()=>x[k1]=a.value;b.oninput=()=>x[k2]=b.value;
+      del.title="ลบ";del.onclick=()=>{arr.splice(idx,1);draw()};
+      w.append(a,b,del);list.append(g,w)});
+    mk(d.breaks,"breaks","close","","","close","open");
+    mk(d.busy,"busy","busy","","","from","to");
+  };
+  draw();
+  list.before(h("p",null,"ปิดเทอม → เปิดเทอม และ ติดธุระ → ถึงวันที่"));
+  const er=h("div","err"),btns=h("div","btns"),c=h("button","btn o","ยกเลิก"),s=h("button","btn","บันทึก");
+  c.onclick=close;
+  s.onclick=()=>{
+    for(const x of d.breaks)if(!x.close||!x.open||x.open<=x.close){er.textContent="ตรวจวันที่ปิด/เปิดเทอมอีกครั้ง";return}
+    for(const x of d.busy)if(!x.from||!x.to||x.to<x.from){er.textContent="ตรวจวันที่ติดธุระอีกครั้ง";return}
+    save(i,d);close()};
+  btns.append(c,s);box.append(er,btns);
+}
+async function save(i,d){
+  data["p"+i]={name:NAMES[i],breaks:d.breaks,busy:d.busy};render();
+  try{if(db)await db.doc("people/p"+i).set(data["p"+i])}catch(e){document.getElementById("conn").textContent="· บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"}
+}
+
+function setTheme(t,sv){document.documentElement.dataset.theme=t;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(sv)try{localStorage.setItem("th",t)}catch(e){}}
+let th=null;try{th=localStorage.getItem("th")}catch(e){}
+if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+setTheme(th);
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+document.getElementById("pv").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()};
+document.getElementById("nx").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()};
+document.getElementById("td").onclick=()=>{view=new Date(now.getFullYear(),now.getMonth(),1);cal()};
+render();
+let fs=null;
+const wrapSnap=s=>({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))});
+const wrapDb=()=>({
+  collection:n=>({
+    onSnapshot:(cb,er)=>onSnapshot(collection(fs,n),s=>cb(wrapSnap(s)),er),
+    get:async()=>wrapSnap(await getDocs(collection(fs,n)))
+  }),
+  doc:p=>({set:v=>setDoc(doc(fs,p),v)})
+});
+(()=>{
+  const c=document.getElementById("conn");
+  if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith("ใส่")){c.textContent="· โหมดทดลอง (ยังไม่ได้ตั้งค่า Firebase ข้อมูลจะไม่ถูกบันทึก)";return}
+  try{
+    fs=getFirestore(initializeApp(firebaseConfig));db=wrapDb();
+    db.collection("people").onSnapshot(snap=>{
+      const n={};
+      snap.docs.forEach(x=>{const v=x.data();n[x.id]=v;const m=/^p(\d+)$/.exec(x.id);if(m&&v.name)NAMES[+m[1]]=v.name});
+      data=n;render();
+    },()=>{c.textContent="· เชื่อมต่อข้อมูลไม่ได้ ตรวจค่า config และ Security Rules"});
+  }catch(e){c.textContent="· เชื่อมต่อข้อมูลไม่ได้ ตรวจค่า config"}
+})();
+</script>
+</body>
+</html>
